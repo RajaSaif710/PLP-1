@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen | Advanced Product Landing & Blog</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #6366f1;
+            --secondary: #4f46e5;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --accent: #a855f7;
+            --gray: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+
+        /* Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 10%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); cursor: pointer; }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li a { 
+            text-decoration: none; 
+            color: var(--dark); 
+            margin: 0 1.2rem; 
+            font-weight: 500; 
+            transition: 0.3s; 
+        }
+        .nav-links li a:hover { color: var(--primary); }
+
+        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 10% 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: radial-gradient(circle at top right, #eef2ff, #ffffff);
+            min-height: 100vh;
+        }
+
+        .hero-content { flex: 1; }
+        .hero-content h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+        .hero-content h1 span { background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-content p { font-size: 1.2rem; color: var(--gray); margin-bottom: 2.5rem; max-width: 550px; }
+
+        .hero-btns .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn.primary { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3); }
+        .btn.primary:hover { transform: translateY(-3px); background: var(--secondary); }
+        .btn.outline { border: 2px solid var(--primary); color: var(--primary); margin-left: 1rem; }
+
+        .hero-image { flex: 1; text-align: right; }
+        .hero-image img { width: 90%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+        /* Features Section */
+        .features { padding: 100px 10%; text-align: center; }
+        .section-title { font-size: 2.5rem; margin-bottom: 3rem; position: relative; }
+        .section-title::after { content: ''; width: 60px; height: 4px; background: var(--primary); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .feature-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            transition: 0.4s;
+            border: 1px solid #f1f5f9;
+        }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 20px 30px rgba(0,0,0,0.05); }
+        .feature-card i { font-size: 3rem; color: var(--primary); margin-bottom: 1.5rem; }
+
+        /* Pricing */
+        .pricing { padding: 100px 10%; background: #fcfdfe; text-align: center; }
+        .price-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 3rem; }
+        .price-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 350px;
+            border: 1px solid #eee;
+            position: relative;
+        }
+        .price-card.popular { border: 2px solid var(--primary); transform: scale(1.05); }
+        .badge { position: absolute; top: 15px; right: 15px; background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; }
+        .price { font-size: 3rem; font-weight: 800; margin: 1.5rem 0; }
+        .price span { font-size: 1rem; color: var(--gray); }
+        .price-card ul { list-style: none; margin-bottom: 2rem; text-align: left; }
+        .price-card ul li { margin: 10px 0; color: var(--gray); }
+        .price-card ul li i { color: #10b981; margin-right: 10px; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 50px 10% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 40px; }
+        .footer-col h4 { margin-bottom: 1.5rem; font-size: 1.2rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li a { color: #94a3b8; text-decoration: none; transition: 0.3s; display: block; margin: 8px 0; }
+        .footer-col ul li a:hover { color: white; padding-left: 5px; }
+
+        /* Back to Top */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 150px; }
+            .hero-content h1 { font-size: 3rem; }
+            .hero-image { margin-top: 50px; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Nex<span>Gen</span></div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#blog">Blog API</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Scale Your Business <span>Faster</span></h1>
+            <p>Experience the next generation of SaaS management. Beautiful UI, powerful REST API, and seamless user experience.</p>
+            <div class="hero-btns">
+                <button class="btn primary" onclick="location.href='#pricing'">Get Started Free</button>
+                <button class="btn outline">Learn More</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://img.freepik.com/free-vector/modern-desktop-concept-illustration_114360-116.jpg" alt="Dashboard">
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2 class="section-title">Core Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Ultra Fast</h3>
+                <p>Built with clean HTML5 and CSS3 for lightning-fast loading speeds on all devices.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lock"></i>
+                <h3>JWT Security</h3>
+                <p>Integrated blog system with secure JSON Web Token authentication for users.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-code"></i>
+                <h3>RESTful API</h3>
+                <p>Easy to integrate endpoints for posts, comments, and user management.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Flexible Plans</h2>
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Starter</h3>
+                <div class="price">$0<span>/mo</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> 3 Projects</li>
+                    <li><i class="fas fa-check"></i> Basic API Access</li>
+                    <li><i class="fas fa-check"></i> Community Support</li>
+                </ul>
+                <button class="btn outline">Sign Up</button>
+            </div>
+            <div class="price-card popular">
+                <div class="badge">Most Popular</div>
+                <h3>Professional</h3>
+                <div class="price">$29<span>/mo</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Unlimited Projects</li>
+                    <li><i class="fas fa-check"></i> Full Blog CRUD API</li>
+                    <li><i class="fas fa-check"></i> Priority Support</li>
+                </ul>
+                <button class="btn primary">Start Free Trial</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 1rem;">Nex<span>Gen</span></div>
+                <p style="color: #94a3b8;">Transforming the digital landscape with modern solutions.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" id="contact">
+                <h4>Contact Us</h4>
+                <p style="color: #94a3b8;">Email: support@nexgen.com</p>
+                <p style="color: #94a3b8;">Phone: +92 300 1234567</p>
+            </div>
+        </div>
+        <hr style="border: 0; border-top: 1px solid #334155; margin-bottom: 20px;">
+        <p style="text-align: center; color: #64748b; font-size: 0.9rem;">&copy; 2026 Raja Sahab Tech. All rights reserved.</p>
+    </footer>
+
+    <button id="backToTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // Back to Top functionality
+        const topBtn = document.getElementById("backToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                topBtn.style.display = "block";
+            } else {
+                topBtn.style.display = "none";
+            }
+        };
+
+        topBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile Menu Toggle (Bonus)
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".nav-links");
+
+        hamburger.addEventListener("click", () => {
+            navLinks.style.display = navLinks.style.display === "flex" ? "none" : "flex";
+            navLinks.style.flexDirection = "column";
+            navLinks.style.position = "absolute";
+            navLinks.style.top = "70px";
+            navLinks.style.left = "0";
+            navLinks.style.width = "100%";
+            navLinks.style.background = "white";
+            navLinks.style.padding = "20px";
+        });
+
+        // API Integration Example (Placeholder for Task 7)
+        async function fetchPosts() {
+            try {
+                // Yeh function real API se connect karega jab server chalao gy
+                // const response = await fetch('http://localhost:3000/api/posts');
+                // const data = await response.json();
+                console.log("Fetching blog data...");
+            } catch (err) {
+                console.log("Server not connected yet.");
+            }
+        }
+        fetchPosts();
+    </script>
+</body>
+</html>
